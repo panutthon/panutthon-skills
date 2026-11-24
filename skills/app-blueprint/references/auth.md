@@ -13,7 +13,7 @@ Auth is part of the base of every project. Build both sides at setup.
 - **Login log:** time, user, IP, user agent, success or failure reason. Admins can view it.
 - **Account expiry / disable:** a disabled or expired account cannot log in, and existing tokens stop working on the next check.
 - **Current-user mapper:** one function turns the user record into the session user returned by login, refresh and "current user" endpoints. The shape is a type in `packages/shared`. Every endpoint that returns the current user uses this mapper and nothing else.
-- **Global guard:** authentication is on by default for every route; a `Public` decorator opts a route out.
+- **Global guard:** every route is marked public, authenticated or requires-key (see permission.md); an unmarked route is denied. Self-service routes (current user, profile, change password, logout) are authenticated, never public.
 
 ## Web
 

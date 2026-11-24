@@ -28,7 +28,7 @@ These are **contracts, not looks**. Each project designs its own appearance; eve
 | TimePicker | same value rules; minute step as a prop |
 | Switch | boolean value/onChange, label |
 | Modal | title, body, footer slot; sizes; closes on Esc and backdrop unless told not to; scroll inside body |
-| ConfirmDialog | promise-based: `await confirm({...})` resolves true/false; one host mounted at the app root; danger variant |
+| ConfirmDialog | returns a promise that resolves true (confirmed) or false (cancelled); one host mounted at the app root; danger variant |
 | Toast | wraps the toast library: success, error, info, promise; one toaster mounted at the app root |
 | DropdownMenu | trigger + items; keyboard navigation; danger items |
 | SearchInput | debounced value; clear button |

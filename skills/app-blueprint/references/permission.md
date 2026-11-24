@@ -6,7 +6,7 @@ There is **no default permission model**. Each project designs its own. The **me
 
 1. **Keys** are defined once in `packages/shared/src/permissions`. A key names a screen or an action (for example `orders.view`, `orders.export`). Both apps import them; nobody types a key as a string literal.
 2. **One resolver** answers "may this user do key K (on this record)?". Its inputs come from the session user (roles, user type, grants, scopes). The API uses it and the web uses the same logic or the same data, so the two never disagree.
-3. **API:** one global guard plus one decorator on each controller route (`requires key K`). Routes without the decorator are denied by default (or explicitly marked public). Record-level scope is enforced in the service query, not only at the route.
+3. **API:** one global guard. Every controller route carries exactly one of three markings: **public** (no login), **authenticated** (any logged-in user, for self-service routes such as current user, my profile, change password, logout), or **requires key K**. A route with no marking is denied. Never mark a self-service route public. Record-level scope is enforced in the service query, not only at the route.
 4. **Web:** one route guard (`requires key K`) for pages; one `useCan(K)` hook for buttons and sections; the sidebar menu is generated from the same keys, so a hidden page never shows in the menu.
 5. **Both sides ship together.** A UI check without the API check is not a permission. Never defer the API side to a follow-up.
 6. **No ad hoc checks:** no `role === '…'`, `userType === …` or `isAdmin` comparisons in components, pages, controllers or services. If a rule cannot be expressed through the resolver, extend the resolver.

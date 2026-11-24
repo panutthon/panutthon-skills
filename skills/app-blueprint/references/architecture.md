@@ -75,7 +75,7 @@ Other rules:
 apps/api/src/
   common/
     guards/               authentication + permission guards (one of each)
-    decorators/           public-route, permission, current-user decorators
+    decorators/           public, authenticated and requires-key route markings; current-user
     filters/              one global exception filter
     interceptors/         serialization and similar cross-cutting concerns
     utils/                time helper and other pure helpers

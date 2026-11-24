@@ -30,7 +30,7 @@ A project may choose other fonts at setup. The storage rules below still apply.
 1. **One folder.** All font files live in `apps/web/public/fonts/`. No second copy anywhere else in the repo.
 2. **Self-hosted only.** Fonts load from that folder with `@font-face`. No link to Google Fonts or any other CDN, and no font CSS fetched at runtime. Internal systems often run on intranets or offline, and the look must not depend on a third party.
 3. **Formats.** WOFF2 for the web. Keep the TTF of each weight that PDF export uses, in the same folder.
-4. **Declared once.** All `@font-face` rules live in the global stylesheet, each with `font-display: swap` and the correct weight and style.
+4. **Declared once.** All `@font-face` rules live in the global stylesheet, each with font display set to swap and the correct weight and style.
 5. **Tokens.** `--font-sans` lists the Latin font first, then the Thai font, then system fallbacks, so English text uses the Latin font and Thai falls through to the Thai font. `--font-mono` for code and IDs. Components use the tokens, never a font name.
 6. **PDF export uses the same files.** The PDF helper loads the TTFs from `public/fonts` and registers **both regular and bold** of the Thai font. Without bold, bold Thai headers fall back to a font with no Thai glyphs.
 7. **Licence.** Keep each font's licence file in the same folder.
