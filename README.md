@@ -5,6 +5,7 @@ Reusable skills for Claude Code (and other agents that read `SKILL.md`), extract
 | Skill | What it does |
 |---|---|
 | [`mobile-page-audit`](skills/mobile-page-audit/SKILL.md) | Audit and fix a web app page by page until it feels like a native app on phones and tablets: Chrome DevTools MCP at 360/390/820/1366, severity report with measured numbers, touch-only fixes that leave desktop untouched, re-audit, and real-Android testing over adb. Learns each project's standards in a per-project file. |
+| [`app-blueprint`](skills/app-blueprint/SKILL.md) | Set up and extend React + NestJS internal systems by principle: npm-workspaces monorepo, one home for every shared UI piece (extend, never fork), one permission mechanism checked on both sides, one library per job, self-hosted fonts, and lint guards that fail loudly. Rules and structure only, no code: each project designs its own look and permission model. |
 | [`obsidian-design-docs`](skills/obsidian-design-docs/SKILL.md) | Keep a project's design docs in an Obsidian vault in sync with the code: verify facts in source, edit numbered notes in place, register new notes in the index and the agent reading list. |
 
 ## Install
