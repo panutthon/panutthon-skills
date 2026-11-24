@@ -22,7 +22,7 @@ Discipline, not design. Projects differ in look and permission model; what never
 4. **Third-party UI libraries are wrapped once.** Pages never import `react-select`, `react-datepicker`, `sonner`, the editor or the chart library. Lint enforces it.
 5. **Look changes in one place.** Tokens and one control-height scale: [styling-and-fonts.md](references/styling-and-fonts.md).
 6. **Promote on second use.** When a second feature needs something, move it to the shared layer in that same task.
-7. **One permission mechanism, enforced on both sides.** Keys once in `packages/shared`; one API guard + decorator; one web route guard + `useCan`-style hook; menu derived from the keys. The API check ships in the same change as the UI check. [permission.md](references/permission.md).
+7. **One permission mechanism, enforced on both sides.** Keys once in `packages/shared`; one API guard + decorator, denying any route without a key unless marked public; one web route guard + `useCan`-style hook; menu derived from the keys. The API check ships in the same change as the UI check. [permission.md](references/permission.md).
 8. **Layering.** Page → feature hook → feature service → `lib/http`. Controller → service → Prisma service.
 9. **One library per job.** Never add a second library beside the job owner in [dependencies.md](references/dependencies.md).
 10. **One time helper, one current-user mapper.**
