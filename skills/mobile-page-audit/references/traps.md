@@ -36,6 +36,9 @@
 - `setState` inside `useEffect` to mirror props trips `react-hooks/set-state-in-effect` — compare with the previous value during render.
 - A hook needed before an early return: wrap the late-available values in a small child component that calls the hook.
 - A page that calls `scrollTo(0)` on mount fights scroll restoration — skip the first run.
+- Stretched-link row covers its own controls. A title button with `after:absolute after:inset-0` makes the whole row tappable, but it also sits over every later sibling: checkboxes, links and menus in the row need `relative z-10`, and an inline form opened inside the row needs the stretched button removed while it is open.
+- Headless UI `Menu` with `anchor` needs `ResizeObserver` (floating-ui). jsdom has none: stub it per test file (`vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} })`) or every test that renders a row menu throws an unhandled error.
+- A Back guard that only looks for `role="dialog"` misses dropdown menus (`role="menu"`); on a tablet, Back then leaves the page with the menu open. Treat both as overlays.
 
 ## Real device
 

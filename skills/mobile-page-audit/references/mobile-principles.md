@@ -13,6 +13,7 @@ Sources: Material Design 3 (layout, navigation, empty states), Apple Human Inter
 | Tap targets | ≥ 44pt (iOS) / 48dp (Android); agree a project minimum (40px is a workable floor for secondary controls); ≥ 8px between targets | HIG, MD |
 | Press feedback | cards, rows, chips, buttons show a pressed state within 100ms (`:active`/ripple) without shifting layout | HIG, MD |
 | Paired buttons | Cancel/Save on phones = equal halves, 44px; one primary action per screen; destructive action red and separate | HIG |
+| Destructive actions one step away | delete is never a bare icon next to edit or another frequent action; it sits in a ⋯ menu/sheet or the edit screen, red and last; reversible deletes offer Undo instead of a confirm | HIG, MD, NN/g |
 | Forms | visible labels (not placeholder only), errors under the field, correct `type`/`inputMode`/`autoComplete`/`enterKeyHint`, confirm before discarding | MD, HIG |
 | Nothing hidden behind floating UI | end-of-page content and the focused field are not covered by tab bar / FAB / keyboard | WCAG 2.2 Focus Not Obscured |
 | Color is not the only signal | status (overdue, expired) has text/icon; contrast ≥ 4.5:1 in light and dark | WCAG, HIG |
